@@ -466,12 +466,206 @@ body.dark #trBox select{background:#1b212b;color:#cfe2f8;border-color:#5f87b8}
 .n5big{text-align:center;font-size:2.2em;font-weight:800;margin:10px 0}.n5big.ok{color:#2f8f5b}.n5big.ng{color:#c8102e}.n5big small{font-size:.4em}
 .n5r{border-bottom:1px dashed #aaa;padding:6px 0;font-size:.9em}
 .n5pg{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:8px 0}.n5pg button{padding:10px 2px;font-size:.8em}
+
+/* toggle button style */
+
+
+/* =================================
+   GLOBAL RESET
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-width: 320px;
+    background: #111820;
+    color: #D8E5F5;
+    font-family: Arial, sans-serif;
+    transition: background 0.3s, color 0.3s;
+}
+
+/* =================================
+   HEADER
+================================= */
+
+header {
+    width: 100%;
+    max-width: 100%;
+}
+
+.header-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-width: 0;
+    flex-wrap: nowrap;
+}
+
+/* =================================
+   TIMER
+================================= */
+
+.timer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 1;
+    min-width: 0;
+}
+
+/* =================================
+   TOGGLE SWITCH
+================================= */
+
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    min-width: 50px;
+    height: 26px;
+    flex-shrink: 0;
+    overflow: visible;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    inset: 0;
+    cursor: pointer;
+    background-color: #D8DEE9;
+    border-radius: 30px;
+    transition: 0.3s;
+}
+
+.slider::before {
+    content: "";
+    position: absolute;
+    height: 20px;
+    width: 20px;
+    left: 3px;
+    top: 3px;
+    background-color: #FFFFFF;
+    border-radius: 50%;
+    transition: 0.3s;
+}
+
+input:checked + .slider {
+    background-color: #294B73;
+}
+
+input:checked + .slider::before {
+    transform: translateX(24px);
+}
+
+input:focus-visible + .slider {
+    outline: 2px solid #60A5FA;
+    outline-offset: 3px;
+}
+
+/* =================================
+   DARK MODE
+================================= */
+
+body.dark-mode {
+    background-color: #111820;
+    color: #D8E5F5;
+}
+
+/* =================================
+   RESPONSIVE HEADER
+================================= */
+
+@media (max-width: 768px) {
+
+    .header-controls {
+        gap: 8px;
+    }
+
+    .timer {
+        gap: 6px;
+    }
+
+    .switch {
+        width: 46px;
+        min-width: 46px;
+        height: 25px;
+    }
+
+    input:checked + .slider::before {
+        transform: translateX(21px);
+    }
+}
+
+@media (max-width: 480px) {
+
+    .header-controls {
+        gap: 6px;
+    }
+
+    .switch {
+        width: 44px;
+        min-width: 44px;
+        height: 24px;
+    }
+
+    .slider::before {
+        width: 18px;
+        height: 18px;
+    }
+
+    input:checked + .slider::before {
+        transform: translateX(20px);
+    }
+}
+
+/* Fix header logo text in Light Mode */
+header .logo {
+    color: #23201d;
+}
+
+/* Logo subtitle in Light Mode */
+header .logo small {
+    color: #777;
+}
+
+/* Header logo text in Dark Mode */
+body.dark header .logo {
+    color: #ece6d8;
+}
+
+/* Logo subtitle in Dark Mode */
+body.dark header .logo small {
+    color: #9a9488;
+}
+
+
+
 </style>
 </head>
 <body>
 <header>
   <div class="logo"><div class="hanko">学</div><div>日本語カード<small>NIHONGO · FLASHCARDS</small></div></div>
-  <div id="sw" title="Stopwatch (press S)"><span>⏱</span><span id="swt">00:00.0</span><button id="swb" onclick="swToggle()" aria-label="Start/Pause">▶</button><button onclick="swReset()" aria-label="Reset">↺</button></div>
+  <div id="sw" title="Stopwatch (press S)"><span>⏱</span><span id="swt">00:00.0</span><button id="swb" onclick="swToggle()" aria-label="Start/Pause">▶</button>
+
+   
+    <button onclick="swReset()" aria-label="Reset">↺</button></div><label class="switch">
+    <input type="checkbox" id="themeToggle">
+    <span class="slider"></span>
+
+
+
+
+</label>
 </header>
 <nav id="lessonNav"><div id="navBar"></div></nav>
 <div id="app"></div>
@@ -3777,6 +3971,46 @@ renderNav();
 })();
 
 setLesson("kanji");
+
+
+
+//toggle button script
+
+
+const toggleBtn = document.querySelector("#themeToggle");
+
+// Load saved theme
+const savedTheme = localStorage.getItem("nihongoTheme");
+
+// Apply saved theme when page loads
+if (savedTheme === "dark") {
+    document.body.classList.add("dark");
+    toggleBtn.checked = true;
+} else {
+    document.body.classList.remove("dark");
+    toggleBtn.checked = false;
+}
+
+// Toggle theme when switch changes
+toggleBtn.addEventListener("change", () => {
+    if (toggleBtn.checked) {
+        // Enable dark mode
+        document.body.classList.add("dark");
+
+        // Save dark theme
+        localStorage.setItem("nihongoTheme", "dark");
+    } else {
+        // Enable light mode
+        document.body.classList.remove("dark");
+
+        // Save light theme
+        localStorage.setItem("nihongoTheme", "light");
+    }
+});
+
+
+
+
 </script>
 </body>
 </html>
