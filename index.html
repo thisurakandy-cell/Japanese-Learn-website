@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+JP:wght@500;700;900&family=Klee+One:wght@400;600&display=swap" rel="stylesheet">
 <style>
+
 :root{--ai:#1f3a5f;--ai2:#2d5a8a;--shu:#c8102e;--shu2:#e8506a;--sakura:#ffb7c5;--kin:#c9a227;--washi:#faf5ea;--sumi:#23201d;--ok:#2f8f5b;--ng:#c8102e}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;min-height:100vh;color:var(--sumi);font-family:'Zen Maru Gothic','Hiragino Maru Gothic ProN','Hiragino Sans','Yu Gothic',sans-serif;
@@ -466,9 +467,10 @@ body.dark #trBox select{background:#1b212b;color:#cfe2f8;border-color:#5f87b8}
 .n5big{text-align:center;font-size:2.2em;font-weight:800;margin:10px 0}.n5big.ok{color:#2f8f5b}.n5big.ng{color:#c8102e}.n5big small{font-size:.4em}
 .n5r{border-bottom:1px dashed #aaa;padding:6px 0;font-size:.9em}
 .n5pg{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:8px 0}.n5pg button{padding:10px 2px;font-size:.8em}
+
 </style>
 </head>
-<body>
+<body class="dark">
 <header>
   <div class="logo"><div class="hanko">学</div><div>日本語カード<small>NIHONGO · FLASHCARDS</small></div></div>
   <div id="sw" title="Stopwatch (press S)"><span>⏱</span><span id="swt">00:00.0</span><button id="swb" onclick="swToggle()" aria-label="Start/Pause">▶</button><button onclick="swReset()" aria-label="Reset">↺</button></div>
